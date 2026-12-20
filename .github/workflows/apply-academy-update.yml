@@ -1,0 +1,27 @@
+name: Apply EX60 ES90 in-page update
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-academy-update.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply verified HTML change
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object index.html)" = '1d5586be9f29f368cfeedae9193448e2afc42a5a'
+          echo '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' | base64 -d | gzip -d > /tmp/academy.patch
+          patch -p1 < /tmp/academy.patch
+          test "$(git hash-object index.html)" = '4f3b1c82ef1ae856cf7cfb3b82aec4d2d468415f'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Move EX60 and ES90 UK specs into main specification page'
+          git push
