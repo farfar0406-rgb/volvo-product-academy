@@ -35,9 +35,9 @@ jobs:
           js.write_text(s,encoding='utf-8')
           p=Path('index.html')
           html=p.read_text(encoding='utf-8')
-          assert html.count('src="vehicle-colors.js"')==1
+          assert html.count('src="vehicle-colors.js?v=20261229"')==1
           assert 'academy-service-safety.js' not in html
-          html=html.replace('src="vehicle-colors.js"','src="vehicle-colors.js?v=20261229-white"',1)
+          html=html.replace('src="vehicle-colors.js?v=20261229"','src="vehicle-colors.js?v=20261229-white"',1)
           html=html.replace('</body>','<script src="academy-service-safety.js?v=20261229"></script></body>',1)
           p.write_text(html,encoding='utf-8')
           assert p.stat().st_size>4_000_000
