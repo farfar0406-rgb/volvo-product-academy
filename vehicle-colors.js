@@ -34,7 +34,7 @@ function bodyPixelMask(x,y,w,h,r,g,b,id){
  const X=x/w,Y=y/h;
  const lum=.2126*r+.7152*g+.0722*b;
  // White studio and almost-black exterior parts are not painted.
- if(lum>246 || (r>232&&g>232&&b>232) || lum<15)return 0;
+ if(lum>246 || (r>232&&g>232&&b>232) || lum<7)return 0;
  const side={ex90:[.18,.83],xc90:[.19,.81],xc60:[.18,.80],v60:[.18,.82],xc40:[.19,.79],ex40:[.20,.81],ec40:[.20,.81],ex30:[.20,.79],ex60uk:[.18,.82],es90uk:[.18,.82]};
  const [front,rear]=side[id]||[.19,.81];
  // Left-to-right side view; exclude glass roof/windows and lower black cladding.
@@ -60,9 +60,9 @@ function bodyPixelMask(x,y,w,h,r,g,b,id){
  if(Y>.73&&X>.13&&X<.92)return 0;
  if(Y>.58&&Math.abs(X-front)<.095||Y>.58&&Math.abs(X-rear)<.095)return 0;
  // Avoid glass, windows, dark plastic, chrome/sharp highlights.
- if(Y<.50&&lum<72)return 0;
- if(Y>.60&&lum<40)return 0;
- return Math.min(1,Math.max(.22,(lum-22)/65));
+ // Window glazing is excluded geometrically above.
+ if(Y>.60&&lum<13)return 0;
+ return Math.min(1,Math.max(.85,(lum-6)/30));
 }
 function repaint(id,img,canvas,hex){
  const W=img.naturalWidth,H=img.naturalHeight;
