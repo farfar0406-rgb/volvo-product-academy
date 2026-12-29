@@ -23,7 +23,7 @@ jobs:
           p=Path('vehicle-colors.js')
           s=p.read_text()
           s=s.replace('const originalUK=drawUK;drawUK=function(...args){const result=originalUK.apply(this,args);injectUK();return result;};', """// The UK renderer is module-private; observe its common host instead.
-const ukHost=document.getElementById('ukSpecsHost');
+          const ukHost=document.getElementById('ukSpecsHost');
           if(ukHost){
            new MutationObserver(()=>{
             if(ukHost.hidden||ukHost.querySelector('.vc-widget'))return;
