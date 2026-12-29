@@ -1,0 +1,51 @@
+name: Publish Academy service safety and EX60 photograph
+on:
+  push:
+    paths:
+      - '.github/workflows/academy-dec29-final-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install photo and link service safety page
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object index.html)" = "67ad586989bcb00fa183a4c99f96f5529de32be3"
+          test -f academy-service-safety.js
+          node --check academy-service-safety.js
+          node --check vehicle-colors.js
+          mkdir -p assets
+          base64 --decode .github/ex60-side-image.webp.b64 > assets/ex60-white.webp
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('assets/ex60-white.webp')
+          b=p.read_bytes()
+          assert b.startswith(b'RIFF') and b[8:12]==b'WEBP' and len(b)>3000,(len(b),b[:12])
+          js=Path('vehicle-colors.js')
+          s=js.read_text(encoding='utf-8')
+          old="'ex60uk':{local:'./assets/ex60-side.jpg'"
+          assert s.count(old)==1
+          s=s.replace(old,"'ex60uk':{local:'./assets/ex60-white.webp'",1)
+          js.write_text(s,encoding='utf-8')
+          p=Path('index.html')
+          html=p.read_text(encoding='utf-8')
+          assert html.count('src="vehicle-colors.js"')==1
+          assert 'academy-service-safety.js' not in html
+          html=html.replace('src="vehicle-colors.js"','src="vehicle-colors.js?v=20261229-white"',1)
+          html=html.replace('</body>','<script src="academy-service-safety.js?v=20261229"></script></body>',1)
+          p.write_text(html,encoding='utf-8')
+          assert p.stat().st_size>4_000_000
+          PY
+          node --check vehicle-colors.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/ex60-side-image.webp.b64
+          git add assets/ex60-white.webp vehicle-colors.js index.html
+          git commit -m 'Publish white EX60 image and Volvo aftersales and safety section'
+          git push
