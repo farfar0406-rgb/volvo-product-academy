@@ -1,0 +1,528 @@
+{
+  "ec40": {
+    "display": "EC40",
+    "width": 1180,
+    "height": 634,
+    "colors": [
+      {
+        "code": "614",
+        "name": "極地白",
+        "hex": "#F4F5F1",
+        "file": "assets/volvo-colors/ec40/614.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/ec40/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/ec40/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/ec40/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/ec40/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/ec40/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/ec40/746.webp"
+      },
+      {
+        "code": "750",
+        "name": "石楠銅 (Heather Bronze)",
+        "hex": "#A78982",
+        "file": "assets/volvo-colors/ec40/750.webp"
+      }
+    ]
+  },
+  "es90": {
+    "display": "ES90",
+    "width": 1180,
+    "height": 604,
+    "colors": [
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/es90/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/es90/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/es90/723.webp"
+      },
+      {
+        "code": "739",
+        "name": "野莓紅",
+        "hex": "#643C50",
+        "file": "assets/volvo-colors/es90/739.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/es90/740.webp"
+      },
+      {
+        "code": "743",
+        "name": "瀚漠沙",
+        "hex": "#CBB99F",
+        "file": "assets/volvo-colors/es90/743.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/es90/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/es90/746.webp"
+      }
+    ]
+  },
+  "ex30": {
+    "display": "EX30",
+    "width": 1180,
+    "height": 640,
+    "colors": [
+      {
+        "code": "626",
+        "name": "雲朵藍",
+        "hex": "#CCDDE8",
+        "file": "assets/volvo-colors/ex30/626.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/ex30/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/ex30/717.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/ex30/740.webp"
+      },
+      {
+        "code": "743",
+        "name": "瀚漠沙",
+        "hex": "#CBB99F",
+        "file": "assets/volvo-colors/ex30/743.webp"
+      }
+    ]
+  },
+  "ex40": {
+    "display": "EX40",
+    "width": 1180,
+    "height": 649,
+    "colors": [
+      {
+        "code": "614",
+        "name": "極地白",
+        "hex": "#F4F5F1",
+        "file": "assets/volvo-colors/ex40/614.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/ex40/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/ex40/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/ex40/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/ex40/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/ex40/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/ex40/746.webp"
+      },
+      {
+        "code": "750",
+        "name": "石楠銅 (Heather Bronze)",
+        "hex": "#A78982",
+        "file": "assets/volvo-colors/ex40/750.webp"
+      }
+    ]
+  },
+  "ex60": {
+    "display": "EX60",
+    "width": 1180,
+    "height": 494,
+    "colors": [
+      {
+        "code": "614",
+        "name": "極地白",
+        "hex": "#F4F5F1",
+        "file": "assets/volvo-colors/ex60/614.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/ex60/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/ex60/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/ex60/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/ex60/740.webp"
+      },
+      {
+        "code": "743",
+        "name": "瀚漠沙",
+        "hex": "#CBB99F",
+        "file": "assets/volvo-colors/ex60/743.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/ex60/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/ex60/746.webp"
+      },
+      {
+        "code": "750",
+        "name": "石楠銅 (Heather Bronze)",
+        "hex": "#A78982",
+        "file": "assets/volvo-colors/ex60/750.webp"
+      }
+    ]
+  },
+  "ex90": {
+    "display": "EX90",
+    "width": 1180,
+    "height": 520,
+    "colors": [
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/ex90/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/ex90/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/ex90/723.webp"
+      },
+      {
+        "code": "739",
+        "name": "野莓紅",
+        "hex": "#643C50",
+        "file": "assets/volvo-colors/ex90/739.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/ex90/740.webp"
+      },
+      {
+        "code": "743",
+        "name": "瀚漠沙",
+        "hex": "#CBB99F",
+        "file": "assets/volvo-colors/ex90/743.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/ex90/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/ex90/746.webp"
+      }
+    ]
+  },
+  "v60": {
+    "display": "V60",
+    "width": 1180,
+    "height": 733,
+    "colors": [
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/v60/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/v60/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/v60/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/v60/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/v60/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/v60/746.webp"
+      }
+    ]
+  },
+  "xc40": {
+    "display": "XC40",
+    "width": 1180,
+    "height": 623,
+    "colors": [
+      {
+        "code": "616",
+        "name": "車色名稱待核對",
+        "hex": "#827f84",
+        "file": "assets/volvo-colors/xc40/616.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/xc40/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/xc40/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/xc40/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/xc40/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/xc40/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/xc40/746.webp"
+      },
+      {
+        "code": "750",
+        "name": "石楠銅 (Heather Bronze)",
+        "hex": "#A78982",
+        "file": "assets/volvo-colors/xc40/750.webp"
+      }
+    ]
+  },
+  "xc60": {
+    "display": "XC60",
+    "width": 1180,
+    "height": 618,
+    "colors": [
+      {
+        "code": "614",
+        "name": "極地白",
+        "hex": "#F4F5F1",
+        "file": "assets/volvo-colors/xc60/614.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/xc60/707.webp"
+      },
+      {
+        "code": "717",
+        "name": "瑪瑙黑",
+        "hex": "#1C252A",
+        "file": "assets/volvo-colors/xc60/717.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/xc60/723.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/xc60/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/xc60/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/xc60/746.webp"
+      },
+      {
+        "code": "750",
+        "name": "石楠銅 (Heather Bronze)",
+        "hex": "#A78982",
+        "file": "assets/volvo-colors/xc60/750.webp"
+      }
+    ]
+  },
+  "xc90": {
+    "display": "XC90",
+    "width": 1180,
+    "height": 597,
+    "colors": [
+      {
+        "code": "614",
+        "name": "極地白",
+        "hex": "#F4F5F1",
+        "file": "assets/volvo-colors/xc90/614.webp"
+      },
+      {
+        "code": "707",
+        "name": "珍珠白",
+        "hex": "#EBECE7",
+        "file": "assets/volvo-colors/xc90/707.webp"
+      },
+      {
+        "code": "723",
+        "name": "丹寧藍",
+        "hex": "#536C7B",
+        "file": "assets/volvo-colors/xc90/723.webp"
+      },
+      {
+        "code": "736",
+        "name": "薄暮金",
+        "hex": "#BCA991",
+        "file": "assets/volvo-colors/xc90/736.webp"
+      },
+      {
+        "code": "739",
+        "name": "野莓紅",
+        "hex": "#643C50",
+        "file": "assets/volvo-colors/xc90/739.webp"
+      },
+      {
+        "code": "740",
+        "name": "薄霧灰",
+        "hex": "#9DA5A6",
+        "file": "assets/volvo-colors/xc90/740.webp"
+      },
+      {
+        "code": "745",
+        "name": "流光銀",
+        "hex": "#B7C3C9",
+        "file": "assets/volvo-colors/xc90/745.webp"
+      },
+      {
+        "code": "746",
+        "name": "森湖綠",
+        "hex": "#5B756B",
+        "file": "assets/volvo-colors/xc90/746.webp"
+      }
+    ]
+  }
+}
