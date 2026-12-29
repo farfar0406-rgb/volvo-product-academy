@@ -1,0 +1,63 @@
+name: Install real Volvo paint images
+on:
+  push:
+    paths:
+      - 'volvo-colors-deploy.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate and integrate color gallery without replacing existing specifications
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,shutil,zipfile,re
+          archive=pathlib.Path('volvo-colors-deploy.zip')
+          assert archive.exists(),'Upload volvo-colors-deploy.zip to the repository root'
+          with zipfile.ZipFile(archive) as z:
+            names=z.namelist()
+            assert not z.testzip(),'Damaged ZIP'
+            assert 'vehicle-colors-gallery.js' in names
+            assert 'volvo-colors-manifest.json' in names
+            manifest=json.loads(z.read('volvo-colors-manifest.json'))
+            assert len(manifest)==10,'Unexpected number of models'
+            files=[]
+            for model,details in manifest.items():
+              assert re.fullmatch('[a-z0-9]+',model)
+              for color in details['colors']:
+                name=color['file']
+                assert name==f"assets/volvo-colors/{model}/{color['code']}.webp"
+                assert name in names
+                blob=z.read(name)
+                assert blob[:4]==b'RIFF' and blob[8:12]==b'WEBP'
+                files.append(name)
+            assert len(files)==76,'Expected 76 color photos'
+            for name in files:
+              target=pathlib.Path(name)
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(name))
+            pathlib.Path('vehicle-colors-gallery.js').write_bytes(z.read('vehicle-colors-gallery.js'))
+            pathlib.Path('volvo-colors-manifest.json').write_bytes(z.read('volvo-colors-manifest.json'))
+          index=pathlib.Path('index.html')
+          html=index.read_text(encoding='utf8')
+          assert '</body>' in html
+          digest=hashlib.sha256(archive.read_bytes()).hexdigest()[:10]
+          tag=f'<script src="vehicle-colors-gallery.js?v={digest}"></script>'
+          html=re.sub(r'<script src="vehicle-colors-gallery\.js(?:\?v=[^"]*)?"></script>', '',html)
+          html=html.replace('</body>',tag+'</body>',1)
+          index.write_text(html,encoding='utf8')
+          print('Installed',len(files),'color pictures across',len(manifest),'models')
+          PY
+          node --check vehicle-colors-gallery.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html vehicle-colors-gallery.js volvo-colors-manifest.json assets/volvo-colors
+          git rm volvo-colors-deploy.zip
+          git commit -m 'Integrate real Volvo MY27 color photo gallery (10 models, 76 images)'
+          git push
