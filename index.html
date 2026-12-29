@@ -461,5 +461,5 @@ function drawQuestion(){if(idx>=session.length){end();return;}const q=session[id
 function end(){const ok=results.filter(Boolean).length;memory.history.push({date:new Date().toISOString(),mode,count:results.length,correct:ok});memory.history=memory.history.slice(-60);save();byId('acExercise').innerHTML=`<div class="ac-item"><div class="ac-result">${results.length?Math.round(ok/results.length*100):0} 分</div><p style="text-align:center">答對 ${ok} / ${results.length} 題</p><button class="ac-btn" id="acAgain">再測驗一次</button></div>`;byId('acAgain').onclick=start;}
 mountTabs();
 })();
-</script><script src="vehicle-colors.js?v=20261229-white"></script><script src="academy-service-safety.js?v=20261229"></script><script src="vehicle-colors-gallery.js?v=20261229-all76"></script></body>
+</script><script src="vehicle-colors.js?v=20261229-ukfix"></script><script src="academy-service-safety.js?v=20261229"></script><script src="vehicle-colors-gallery.js?v=20261229-xc40-614"></script></body>
 </html>
