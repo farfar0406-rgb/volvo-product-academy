@@ -21,9 +21,9 @@ function ui(id){
  return `<section class="vc-widget" data-vc-model="${id}" aria-label="${MODEL_NAME[id]} 車身車色展示">
  <div class="vc-heading"><strong>${MODEL_NAME[id]} 車色預覽</strong><span>${ukNote(id)?'UK 市場示意':'依上傳 MY27 車色表'}</span></div>
  <div class="vc-layout"><div class="vc-swatches" role="group" aria-label="選擇車色">${items.map(c=>`<button type="button" data-vc-code="${esc(c.code)}" class="vc-swatch ${current===c.code?'active':''}" aria-pressed="${current===c.code}" title="${esc(c.name)} ${esc(c.code)}"><span class="vc-dot" style="background:${c.hex}"></span><span class="vc-swatch-caption"><b>${esc(c.code)}</b><small>${esc(c.name)}</small></span></button>`).join('')}</div>
- <div class="vc-stage"><div class="vc-canvas-wrap"><canvas class="vc-canvas" role="img" aria-label="${MODEL_NAME[id]} 以所選車色呈現的車側影像"></canvas><div class="vc-loading">準備車側照片…</div></div>
+ <div class="vc-stage"><div class="vc-canvas-wrap"><canvas class="vc-canvas" role="img" aria-label="${MODEL_NAME[id]} 原始車側照片（不隨色塊變更）"></canvas><div class="vc-loading">準備車側照片…</div></div>
  <div class="vc-color-current" aria-live="polite"></div>
- <p class="vc-disclaimer">車色為影像模擬示意，非原廠調色標準。僅車身烤漆變色；玻璃、輪圈、輪胎及下方防刮件維持原圖。${ukNote(id)?'英國車色僅供參考，臺灣配色待官方公布。':'實際可選配色仍須以各年式、等級與臺灣原廠公告為準。'}</p>
+ <p class="vc-disclaimer">車色色塊及代碼供選色參考，右側保留原始車側照片，不會隨點選顏色而變更。${ukNote(id)?'英國車色僅供參考，臺灣配色待官方公布。':'實際可選配色仍須以各年式、等級與臺灣原廠公告為準。'}</p>
  </div></div>
  </section>`;
 }
@@ -65,31 +65,13 @@ function bodyPixelMask(x,y,w,h,r,g,b,id){
  return Math.min(1,Math.max(.85,(lum-6)/30));
 }
 function repaint(id,img,canvas,hex){
+ // Original vehicle photograph only. Paint swatches are informational and do not alter pixels.
  const W=img.naturalWidth,H=img.naturalHeight;
- const MAX=1050, scale=Math.min(1,MAX/W);canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
- const ctx=canvas.getContext('2d',{willReadFrequently:true});
- ctx.drawImage(img,0,0,canvas.width,canvas.height);
- let original;
- try{original=ctx.getImageData(0,0,canvas.width,canvas.height);}catch(e){return false;}
- const data=original.data, rgb=hexRGB(hex);
- // Estimate original paint brightness from the centre of the front/rear doors.
- let estimates=[];
- const w=canvas.width,h=canvas.height;
- for(let y=Math.round(.51*h);y<Math.round(.67*h);y+=4){for(let x=Math.round(.36*w);x<Math.round(.58*w);x+=4){const i=(y*w+x)*4,l=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];if(l>25&&l<230)estimates.push(l)}}
- estimates.sort((a,b)=>a-b);const base=estimates.length?estimates[Math.floor(estimates.length*.52)]:125;
- for(let y=0;y<h;y++){for(let x=0;x<w;x++){
-  const i=(y*w+x)*4,r=data[i],g=data[i+1],b=data[i+2];
-  const alpha=bodyPixelMask(x,y,w,h,r,g,b,id);if(alpha<=0)continue;
-  const l=.2126*r+.7152*g+.0722*b;
-  const brightness=Math.max(.42,Math.min(1.37,1+(.72*(l-base))/(base+65)));
-  const tint=rgb.map(v=>Math.min(253,v*brightness));
-  // Retain slight grey original detail to keep panel creases and studio lighting natural.
-  const blend=.90*alpha;
-  data[i]=r*(1-blend)+tint[0]*blend;
-  data[i+1]=g*(1-blend)+tint[1]*blend;
-  data[i+2]=b*(1-blend)+tint[2]*blend;
- }}
- ctx.putImageData(original,0,0);return true;
+ const scale=Math.min(1,1050/W);
+ canvas.width=Math.round(W*scale);
+ canvas.height=Math.round(H*scale);
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+ return true;
 }
 function show(widget){
  const id=widget.dataset.vcModel, items=modelColors(id),code=selected(id,items),item=items.find(c=>c.code===code)||items[0];if(!item)return;
@@ -97,7 +79,7 @@ function show(widget){
  refreshButtons(widget,code);
  const canvas=widget.querySelector('canvas'),loading=widget.querySelector('.vc-loading');
  const seq=++drawSequence;
- const renderImage=(img)=>{if(!widget.isConnected||seq!==drawSequence)return;try{const ok=repaint(id,img,canvas,item.hex);loading.style.display=ok?'none':'block';if(!ok){loading.textContent='照片載入成功，但瀏覽器未允許讀取像素；請使用 GitHub Pages 網址。'}}catch(e){loading.textContent='車色預覽暫不可用';}};
+ const renderImage=(img)=>{if(!widget.isConnected||seq!==drawSequence)return;try{const ok=repaint(id,img,canvas,item.hex);loading.style.display=ok?'none':'block';if(!ok){loading.textContent='照片載入失敗'}}catch(e){loading.textContent='車側照片暫不可用';}};
  const source=id.endsWith('uk')?PHOTO_UK[id].local:IMG[id];
  loadImage(source,(err,img)=>{if(!err)return renderImage(img);if(id.endsWith('uk'))loadImage(PHOTO_UK[id].backup,(e,im)=>{if(!e)return renderImage(im);loading.textContent='暫時無法載入車側照片'});else loading.textContent='暫時無法載入車側照片'});
 }
