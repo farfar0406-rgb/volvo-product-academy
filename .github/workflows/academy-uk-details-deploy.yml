@@ -1,0 +1,38 @@
+name: Complete EX60 ES90 detailed UK specification tables
+on:
+  push:
+    paths:
+      - '.github/workflows/academy-uk-details-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Insert source-grounded UK specification groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 -d .github/academy-uk-details.gz.b64 | gzip -d > /tmp/uk-snippet.js
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('vehicle-colors.js')
+          s=p.read_text(encoding='utf-8')
+          assert s.count("const style=document.createElement('style');")==1
+          assert 'const UK_DEEP=' not in s
+          s=s.replace("const style=document.createElement('style');",Path('/tmp/uk-snippet.js').read_text(encoding='utf-8')+"\nconst style=document.createElement('style');")
+          old="host.insertAdjacentHTML('afterbegin',ui(id));const w=host.querySelector('.vc-widget');if(w)attach(w);"
+          assert s.count(old)==1
+          s=s.replace(old,old+"extraUKSections(host,id);")
+          p.write_text(s,encoding='utf-8')
+          PY
+          node --check vehicle-colors.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/academy-uk-details.gz.b64
+          git add vehicle-colors.js
+          git commit -m 'Expand EX60 ES90 UK specs by platform, charging, dimensions and features'
+          git push
