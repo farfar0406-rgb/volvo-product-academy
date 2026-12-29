@@ -113,7 +113,7 @@ function injectUK(){
  const host=document.getElementById('ukSpecsHost');if(!host||host.hidden)return;
  const id=vcActiveUK;
  host.querySelector('.vc-widget')?.remove();
- host.insertAdjacentHTML('afterbegin',ui(id));const w=host.querySelector('.vc-widget');if(w)attach(w);
+ host.insertAdjacentHTML('afterbegin',ui(id));const w=host.querySelector('.vc-widget');if(w)attach(w);extraUKSections(host,id);
 }
 const originalTW=render;render=function(...args){const result=originalTW.apply(this,args);injectTW();return result;};
 // The UK renderer is module-private; observe its common host instead.
@@ -127,6 +127,53 @@ if(ukHost){
  }).observe(ukHost,{childList:true});
 }
 let vcActiveUK='ex60uk';
+const UK_DEEP={
+ ex60uk:{names:['P6 RWD','P10 AWD','P12 AWD'],metrics:[
+ ['高壓電氣架構',['800V','800V','800V']],['最大總重',['2,640 kg','2,800 kg','2,860 kg']],
+ ['最大拖曳重量',['2,000 kg','2,400 kg','2,400 kg']],['最大車頂載重',['100 kg','100 kg','100 kg']],
+ ['WLTP 綜合續航 (UK 原始英里)',['379 mi','410.1 mi','505.2 mi']],['WLTP 市區續航',['482.8 mi','506.4 mi','621.4 mi']],
+ ['WLTP 綜合耗電',['24','25.9','25.7'],'kWh／100 miles'],['WLTP 市區耗電',['18.8','20.9','20.9'],'kWh／100 miles'],
+ ['AC 0–100% (三相 16A)',['8 小時','9 小時','11 小時']],['DC 10–80%',['16 分','16 分','19 分']],
+ ['官方 DC 測試站功率',['350 kW','400 kW','400 kW']],['安全極速',['約 180 km/h','約 180 km/h','約 180 km/h']]
+ ],size:[['迴轉直徑','11 m'],['含後視鏡車寬','2,067 mm'],['收摺後視鏡車寬','1,993 mm'],['前／後輪距','1,654／1,639 mm'],['前／後頭部空間','1,041／1,030 mm'],['前／後腿部空間','1,058／951 mm'],['前／後肩部空間','1,437／1,374 mm'],['後座放倒最大容量','1,647 L'],['行李廂地板下儲物','63 L']],
+ features:{'充電與高壓系統':['22 kW 車載充電器 (OBC)','400V DC/DC Booster','800V 架構','雙向充電','Breathe Charge 軟體','Plug & Charge','6m 32A 充電線'],
+ '空調與舒適':['三區恆溫空調','熱泵系統','車室空氣淨化與遠端預清淨','方向盤加熱','遠端預先空調','駐車舒適模式','加熱雨刷'],
+ '駕駛輔助':['11.4 吋數位儀錶','15.04 吋曲面 OLED 中控','360 度 3D 環景','Pilot Assist','BLIS 盲點偵測','Park Pilot Assist','車道維持輔助','路口主動煞車','駕駛狀態偵測','開門警示','主動式底盤／FSD 避震器'],
+ '外觀與輪圈':['20／21／22 吋鋁圈選項','明亮／深色外觀套件','矩陣式 LED 頭燈','高解析 Pixel 頭燈','電控調光玻璃車頂','無框車門及齊平玻璃','固定式全景車頂','後窗深色玻璃'],
+ '車室與飾板':['Nordico 植然皮','通風型 Nordico 座椅','Weathered Grey Ash 灰梣木飾板','水晶媒體控制旋鈕','高階車室氣氛燈','車室置物空間','可滑動杯架'],
+ '載物機能':['電動尾門','感應式尾門','前行李廂','可收捲行李遮簾','行李固定網','車頂架固定點'],
+ '安全與保護':['安全氣囊與側撞氣簾','Multi-adaptive 前座安全帶','ISOFIX 固定點','車主數位鑰匙 Plus','NFC 智慧卡片鑰匙','WHIPS 頸椎防護','乘客氣囊關閉開關'],
+ '座椅':['五座設計','雙前座電動調整','前／後座加熱','雙前座通風','腰靠調整','後座椅背電動傾斜','後座一鍵收折'],
+ '音響與數位科技':['Bose Premium 音響','Bowers & Wilkins 高傳真音響','Google 車載系統','OTA 遠端更新','無線 Apple CarPlay／Android Auto','手機無線充電','Volvo Cars App']}
+ },
+ es90uk:{names:['Single Motor ER','Twin Motor','Twin Motor Performance'],metrics:[
+ ['高壓電氣架構',['800V','800V','800V']],['最大總重',['2,900 kg','3,070 kg','3,070 kg']],
+ ['最大拖曳重量',['1,600 kg','2,000 kg','2,000 kg']],['最大車頂載重',['75 kg','75 kg','75 kg']],
+ ['WLTP 綜合續航 (UK 原始英里)',['412.6 mi','432.5 mi','432.5 mi']],['WLTP 市區續航',['495.9 mi','509.5 mi','509.5 mi']],
+ ['WLTP 綜合耗電',['25.1','27','27'],'kWh／100 miles'],['WLTP 市區耗電',['20.8','23','23'],'kWh／100 miles'],
+ ['AC 0–100% (三相 16A)',['9 小時','10 小時','10 小時']],['DC 10–80%',['22 分','22 分','22 分']],
+ ['官方 DC 測試站功率',['350 kW','350 kW','350 kW']],['安全極速',['約 180 km/h','約 180 km/h','約 180 km/h']]
+ ],size:[['迴轉直徑','12 m'],['含後視鏡車寬','2,120 mm'],['收摺後視鏡車寬','2,054 mm'],['前／後輪距','1,676／1,666 mm'],['前／後頭部空間','1,029／960 mm'],['前／後腿部空間','1,079／899 mm'],['前／後肩部空間','1,449／1,422 mm'],['後座放倒最大容量','1,445 L'],['封閉式置物空間','34 L']],
+ features:{'充電與高壓系統':['11 kW 車載充電器 (OBC)','800V 架構','Plug & Charge','6m 32A 充電線'],
+ '空調與舒適':['四區恆溫空調','熱泵系統','車室空氣淨化及遠端預清淨','方向盤加熱','濕度感測器','加熱雨刷'],
+ '駕駛輔助':['9 吋數位儀錶','14.5 吋中控觸控螢幕','抬頭顯示器','360 度 3D 環景','Pilot Assist','BLIS 盲點偵測','Park Pilot Assist','主動式氣壓懸吊','車道維持輔助','路口主動煞車','駕駛狀態偵測'],
+ '外觀與輪圈':['20／21／22 吋鋁圈選項','電控調光全景玻璃車頂','固定式全景玻璃車頂','車身同色封閉式水箱護罩','齊平式門把','後窗深色玻璃','高解析 Pixel 頭燈'],
+ '車室與飾板':['Birch 樺木飾板','Nordico 植然皮','通風型 Nordico 座椅','高階車室氣氛照明','珠寶式出風口控制旋鈕','高階儀表板及門飾板'],
+ '載物機能':['前行李廂','電動尾門','行李廂遮簾','行李固定網'],
+ '安全與保護':['雙階段安全氣囊','駕駛膝部安全氣囊','側撞氣簾','ISOFIX 固定點','數位鑰匙 Plus','NFC 智慧卡片鑰匙','WHIPS 頸椎防護'],
+ '座椅':['雙前座按摩','前／後座加熱','雙前座電動調整','前座通風','後座椅背電動傾斜','後座舒適型中央扶手','電動腰靠及側邊支撐'],
+ '音響與數位科技':['Bose Premium 音響','Bowers & Wilkins 高傳真音響','5G 連線能力','Google 車載系統','OTA 遠端更新','無線 Apple CarPlay／Android Auto','車內對話輔助','Volvo Cars App']}
+ }
+};
+function extraUKSections(host,id){
+ const data=UK_DEEP[id];if(!data||host.querySelector('.vc-uk-details'))return;
+ const metricRows=data.metrics.map(([key,values,unit])=>`<tr><th>${esc(key)}${unit?' ('+esc(unit)+')':''}</th>${values.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('');
+ const sizeRows=data.size.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+ const features=Object.entries(data.features).map(([category,items],i)=>`<details class="vc-uk-group" ${i===0?'open':''}><summary>${esc(category)} <small>${items.length} 項</small></summary><div class="vc-feature-list">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div></details>`).join('');
+ host.insertAdjacentHTML('beforeend',`<section class="vc-uk-details"><h3>UK 官方技術細目｜各動力版本</h3><p class="vc-uk-hint">下表保留英國官網原始 WLTP 英里及耗能單位，DC 充電站功率是測試條件，不等於車輛最大受電功率。</p><div class="vc-uk-scroll"><table class="vc-uk-table"><thead><tr><th>項目</th>${data.names.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${metricRows}</tbody></table></div><h3>UK 官方空間細項</h3><div class="vc-uk-scroll"><table class="vc-uk-table"><tbody>${sizeRows}</tbody></table></div><h3>UK 官網列示配備與科技</h3><p class="vc-uk-hint">以下為英國官網 Features 項目整理，可能包含標配、選配或僅特定版本提供的項目，<b>不可將全部視為每款標配</b>。請以官網版本配置器與實車為準。</p>${features}<p class="vc-uk-hint">官方來源：<a href="${id==='ex60uk'?'https://www.volvocars.com/uk/cars/ex60-electric/specifications/':'https://www.volvocars.com/uk/cars/es90-electric/specifications/'}" target="_blank" rel="noopener">Volvo Cars UK 規格與配備</a>。</p></section>`);
+}
+const extraStyle=document.createElement('style');extraStyle.textContent=`.vc-uk-details{margin-top:20px;color:#1a3445}.vc-uk-details h3{font-size:18px;margin:20px 0 9px}.vc-uk-hint{font-size:12px;color:#647d89;line-height:1.65}.vc-uk-scroll{overflow-x:auto;border:1px solid #d9e2e7;border-radius:10px}.vc-uk-table{border-collapse:collapse;width:100%;font-size:13px}.vc-uk-table th,.vc-uk-table td{padding:10px 12px;border-bottom:1px solid #e2e8ec;text-align:left;white-space:nowrap}.vc-uk-table th{background:#f1f5f7;font-weight:700}.vc-uk-group{border:1px solid #d7e3e8;margin-top:7px;border-radius:10px;background:#fff}.vc-uk-group summary{cursor:pointer;padding:12px;font-weight:700}.vc-uk-group small{font-size:11px;color:#748591}.vc-feature-list{display:flex;gap:7px;flex-wrap:wrap;padding:0 11px 13px}.vc-feature-list span{background:#edf3f5;border-radius:8px;padding:6px 8px;font-size:12px;color:#335366}`;document.head.appendChild(extraStyle);
+
 const style=document.createElement('style');style.textContent=`
 .vc-widget{background:#fafcfc;border:1px solid #d8e1e6;border-radius:16px;margin:0 0 16px;padding:14px;box-shadow:0 4px 18px #0a22300a;}
 .vc-heading{display:flex;justify-content:space-between;gap:9px;align-items:baseline;margin-bottom:12px;color:#183348;flex-wrap:wrap}.vc-heading strong{font-size:17px}.vc-heading span{font-size:11px;color:#69808a}
