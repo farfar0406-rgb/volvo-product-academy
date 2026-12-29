@@ -38,8 +38,23 @@ function bodyPixelMask(x,y,w,h,r,g,b,id){
  const side={ex90:[.18,.83],xc90:[.19,.81],xc60:[.18,.80],v60:[.18,.82],xc40:[.19,.79],ex40:[.20,.81],ec40:[.20,.81],ex30:[.20,.79],ex60uk:[.18,.82],es90uk:[.18,.82]};
  const [front,rear]=side[id]||[.19,.81];
  // Left-to-right side view; exclude glass roof/windows and lower black cladding.
- if(X<.013||X>.985||Y<.13||Y>.79)return 0;
- if(Y<.43&&X>.28&&X<.91)return 0;
+ if(id==='ex60uk'){
+  // EX60 side photograph: keep its studio backdrop, glass, wheels and tyres untouched.
+  if(X<.105||X>.90||Y<.345||Y>.618)return 0;
+  if(Y<.474&&X>.29&&X<.84)return 0;
+  if(Y>.485&&(Math.abs(X-.195)<.075||Math.abs(X-.75)<.080))return 0;
+  if(Y>.571)return 0;
+ }else if(id==='es90uk'){
+  // ES90 studio photograph is positioned lower than the Taiwan reference profiles.
+  if(X<.065||X>.945||Y<.31||Y>.715)return 0;
+  if(Y<.53&&X>.28&&X<.89)return 0;
+  if(Y>.585&&(Math.abs(X-.194)<.085||Math.abs(X-.796)<.082))return 0;
+  if(Y>.675)return 0;
+ }else{
+  if(X<.013||X>.985||Y<.13||Y>.79)return 0;
+  if(Y<.43&&X>.28&&X<.91)return 0;
+ }
+
  if(Y<.34&&X<.25)return 0;
  if(Y>.67){if(Math.abs(X-front)<.086||Math.abs(X-rear)<.084)return 0;}
  if(Y>.73&&X>.13&&X<.92)return 0;
