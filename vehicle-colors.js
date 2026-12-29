@@ -22,8 +22,6 @@ function ui(id){
  <div class="vc-heading"><strong>${MODEL_NAME[id]} 車色預覽</strong><span>${ukNote(id)?'UK 市場示意':'依上傳 MY27 車色表'}</span></div>
  <div class="vc-layout"><div class="vc-swatches" role="group" aria-label="選擇車色">${items.map(c=>`<button type="button" data-vc-code="${esc(c.code)}" class="vc-swatch ${current===c.code?'active':''}" aria-pressed="${current===c.code}" title="${esc(c.name)} ${esc(c.code)}"><span class="vc-dot" style="background:${c.hex}"></span><span class="vc-swatch-caption"><b>${esc(c.code)}</b><small>${esc(c.name)}</small></span></button>`).join('')}</div>
  <div class="vc-stage"><div class="vc-canvas-wrap"><canvas class="vc-canvas" role="img" aria-label="${MODEL_NAME[id]} 原始車側照片（不隨色塊變更）"></canvas><div class="vc-loading">準備車側照片…</div></div>
- <div class="vc-color-current" aria-live="polite"></div>
- <p class="vc-disclaimer">車色色塊及代碼供選色參考，右側保留原始車側照片，不會隨點選顏色而變更。${ukNote(id)?'英國車色僅供參考，臺灣配色待官方公布。':'實際可選配色仍須以各年式、等級與臺灣原廠公告為準。'}</p>
  </div></div>
  </section>`;
 }
@@ -75,7 +73,6 @@ function repaint(id,img,canvas,hex){
 }
 function show(widget){
  const id=widget.dataset.vcModel, items=modelColors(id),code=selected(id,items),item=items.find(c=>c.code===code)||items[0];if(!item)return;
- widget.querySelector('.vc-color-current').textContent=`選定：${item.code}｜${item.name}`;
  refreshButtons(widget,code);
  const canvas=widget.querySelector('canvas'),loading=widget.querySelector('.vc-loading');
  const seq=++drawSequence;
@@ -157,17 +154,16 @@ function extraUKSections(host,id){
 const extraStyle=document.createElement('style');extraStyle.textContent=`.vc-uk-details{margin-top:20px;color:#1a3445}.vc-uk-details h3{font-size:18px;margin:20px 0 9px}.vc-uk-hint{font-size:12px;color:#647d89;line-height:1.65}.vc-uk-scroll{overflow-x:auto;border:1px solid #d9e2e7;border-radius:10px}.vc-uk-table{border-collapse:collapse;width:100%;font-size:13px}.vc-uk-table th,.vc-uk-table td{padding:10px 12px;border-bottom:1px solid #e2e8ec;text-align:left;white-space:nowrap}.vc-uk-table th{background:#f1f5f7;font-weight:700}.vc-uk-group{border:1px solid #d7e3e8;margin-top:7px;border-radius:10px;background:#fff}.vc-uk-group summary{cursor:pointer;padding:12px;font-weight:700}.vc-uk-group small{font-size:11px;color:#748591}.vc-feature-list{display:flex;gap:7px;flex-wrap:wrap;padding:0 11px 13px}.vc-feature-list span{background:#edf3f5;border-radius:8px;padding:6px 8px;font-size:12px;color:#335366}`;document.head.appendChild(extraStyle);
 
 const style=document.createElement('style');style.textContent=`
-.vc-widget{background:#fafcfc;border:1px solid #d8e1e6;border-radius:16px;margin:0 0 16px;padding:14px;box-shadow:0 4px 18px #0a22300a;}
-.vc-heading{display:flex;justify-content:space-between;gap:9px;align-items:baseline;margin-bottom:12px;color:#183348;flex-wrap:wrap}.vc-heading strong{font-size:17px}.vc-heading span{font-size:11px;color:#69808a}
-.vc-layout{display:grid;grid-template-columns:minmax(132px,180px) minmax(0,1fr);gap:12px;align-items:start}
+.vc-widget{background:#fafcfc;border:1px solid #d8e1e6;border-radius:16px;margin:0 0 12px;padding:12px 14px;box-shadow:0 4px 18px #0a22300a;}
+.vc-heading{display:flex;justify-content:space-between;gap:9px;align-items:baseline;margin-bottom:9px;color:#183348;flex-wrap:wrap}.vc-heading strong{font-size:17px}.vc-heading span{font-size:11px;color:#69808a}
+.vc-layout{display:grid;grid-template-columns:minmax(146px,184px) minmax(0,1fr);gap:14px;align-items:center}
 .vc-swatches{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:270px;overflow-y:auto;align-content:start;padding:2px}
 .vc-swatch{display:flex;gap:6px;align-items:center;min-width:0;border:1px solid #d2dce2;background:white;border-radius:9px;padding:6px 5px;text-align:left;cursor:pointer;color:#244054}
 .vc-swatch.active{border-color:#224a61;outline:2px solid #36647b;outline-offset:0;background:#eff5f7}
 .vc-dot{width:25px;height:25px;flex-shrink:0;border:1px solid #a2abb1;border-radius:6px;box-shadow:inset 0 0 3px #0002}
 .vc-swatch-caption{min-width:0;display:block}.vc-swatch b{font-size:12px;display:block;line-height:1.1}.vc-swatch small{display:block;font-size:9px;color:#607781;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vc-stage{min-width:0}.vc-canvas-wrap{position:relative;min-height:150px;background:linear-gradient(#fff,#f6f8f9);display:grid;place-items:center;border-radius:12px;overflow:hidden}
+.vc-stage{min-width:0;align-self:center}.vc-canvas-wrap{position:relative;min-height:135px;background:linear-gradient(#fff,#f6f8f9);display:grid;place-items:center;border-radius:12px;overflow:hidden}
 .vc-canvas{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}.vc-loading{position:absolute;font-size:12px;color:#768791}
-.vc-color-current{font-size:13px;font-weight:750;color:#23465a;margin-top:7px}.vc-disclaimer{font-size:11px;line-height:1.5;color:#6c7e87;margin:7px 0 0}
 @media(max-width:640px){.vc-layout{grid-template-columns:1fr}.vc-swatches{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}.vc-swatch{padding:5px 4px}.vc-dot{width:22px;height:22px}.vc-swatch small{font-size:9px}.vc-canvas-wrap{min-height:100px}}
 `;
 document.head.appendChild(style);
