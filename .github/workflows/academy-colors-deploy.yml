@@ -24,15 +24,15 @@ jobs:
           s=p.read_text()
           s=s.replace('const originalUK=drawUK;drawUK=function(...args){const result=originalUK.apply(this,args);injectUK();return result;};', """// The UK renderer is module-private; observe its common host instead.
 const ukHost=document.getElementById('ukSpecsHost');
-if(ukHost){
- new MutationObserver(()=>{
-  if(ukHost.hidden||ukHost.querySelector('.vc-widget'))return;
-  const active=document.querySelector('[data-uk-spec].on');
-  if(active)vcActiveUK=active.dataset.ukSpec;
-  if(ukHost.querySelector('.uk-header'))injectUK();
- }).observe(ukHost,{childList:true});
-}
-let vcActiveUK='ex60uk';""")
+          if(ukHost){
+           new MutationObserver(()=>{
+            if(ukHost.hidden||ukHost.querySelector('.vc-widget'))return;
+            const active=document.querySelector('[data-uk-spec].on');
+            if(active)vcActiveUK=active.dataset.ukSpec;
+            if(ukHost.querySelector('.uk-header'))injectUK();
+           }).observe(ukHost,{childList:true});
+          }
+          let vcActiveUK='ex60uk';""")
           s=s.replace(' const id=ukModel;',' const id=vcActiveUK;')
           s=s.replace('"code":"待查"','"code":"750"')
           p.write_text(s)
